@@ -65,6 +65,7 @@ struct GameBoardView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            .padding(.top, 14)
         }
         .statusBar(hidden: true)
     }
