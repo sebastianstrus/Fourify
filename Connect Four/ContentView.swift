@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
+    @State private var showSplash = true
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            if showSplash {
+                SplashScreenView(isActive: $showSplash)
+            } else if !hasSeenOnboarding {
+                OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
+            } else {
+                GameBoardView()
+            }
         }
-        .padding()
+        .animation(.easeInOut, value: showSplash)
+        .animation(.easeInOut, value: hasSeenOnboarding)
     }
 }
 
