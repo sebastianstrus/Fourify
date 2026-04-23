@@ -12,6 +12,12 @@ struct SettingsView: View {
     @State private var settings = GameSettings.shared
     @State private var showingTutorial = false
     
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
+    }
+    
     var body: some View {
         GeometryReader { geometry in
             ZStack {
@@ -160,22 +166,43 @@ struct SettingsView: View {
                                     .foregroundColor(.white)
                                     .padding(.horizontal)
                                 
-                                Button(action: {
-                                    SoundManager.shared.selectionHaptic()
-                                    withAnimation {
-                                        showingTutorial = true
+                                VStack(spacing: 12) {
+                                    Button(action: {
+                                        SoundManager.shared.selectionHaptic()
+                                        withAnimation {
+                                            showingTutorial = true
+                                        }
+                                    }) {
+                                        HStack {
+                                            Image(systemName: "info.circle.fill")
+                                                .font(.title3)
+                                                .foregroundColor(.white)
+                                            Text("View Tutorial")
+                                                .font(.headline)
+                                                .foregroundColor(.white)
+                                            Spacer()
+                                            Image(systemName: "chevron.right")
+                                                .foregroundColor(.white.opacity(0.5))
+                                        }
+                                        .padding()
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 15)
+                                                .fill(Color.white.opacity(0.1))
+                                        )
                                     }
-                                }) {
+                                    
+                                    // Version info
                                     HStack {
-                                        Image(systemName: "info.circle.fill")
+                                        Image(systemName: "app.badge")
                                             .font(.title3)
                                             .foregroundColor(.white)
-                                        Text("View Tutorial")
+                                        Text("Version")
                                             .font(.headline)
                                             .foregroundColor(.white)
                                         Spacer()
-                                        Image(systemName: "chevron.right")
-                                            .foregroundColor(.white.opacity(0.5))
+                                        Text(appVersion)
+                                            .font(.subheadline)
+                                            .foregroundColor(.white.opacity(0.7))
                                     }
                                     .padding()
                                     .background(
