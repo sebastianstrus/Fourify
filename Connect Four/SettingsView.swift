@@ -9,8 +9,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @Binding var isPresented: Bool
-    @Binding var showOnboarding: Bool
     @State private var settings = GameSettings.shared
+    @State private var showingTutorial = false
     
     var body: some View {
         GeometryReader { geometry in
@@ -163,8 +163,7 @@ struct SettingsView: View {
                                 Button(action: {
                                     SoundManager.shared.selectionHaptic()
                                     withAnimation {
-                                        showOnboarding = true
-                                        isPresented = false
+                                        showingTutorial = true
                                     }
                                 }) {
                                     HStack {
@@ -195,6 +194,16 @@ struct SettingsView: View {
             }
         }
         .statusBar(hidden: true)
+        .fullScreenCover(isPresented: $showingTutorial) {
+            OnboardingView(hasSeenOnboarding: Binding(
+                get: { false },
+                set: { newValue in
+                    if newValue {
+                        showingTutorial = false
+                    }
+                }
+            ))
+        }
     }
 }
 
@@ -228,5 +237,5 @@ struct ColorSelectionButton: View {
 }
 
 #Preview {
-    SettingsView(isPresented: .constant(true), showOnboarding: .constant(false))
+    SettingsView(isPresented: .constant(true))
 }

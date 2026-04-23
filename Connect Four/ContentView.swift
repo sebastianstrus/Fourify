@@ -12,7 +12,6 @@ struct ContentView: View {
     @State private var showSplash = true
     @State private var showGame = false
     @State private var showSettings = false
-    @State private var showOnboardingAgain = false
     
     var body: some View {
         ZStack {
@@ -20,17 +19,8 @@ struct ContentView: View {
                 SplashScreenView(isActive: $showSplash)
             } else if !hasSeenOnboarding {
                 OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
-            } else if showOnboardingAgain {
-                OnboardingView(hasSeenOnboarding: Binding(
-                    get: { true },
-                    set: { newValue in
-                        if newValue {
-                            showOnboardingAgain = false
-                        }
-                    }
-                ))
             } else if showSettings {
-                SettingsView(isPresented: $showSettings, showOnboarding: $showOnboardingAgain)
+                SettingsView(isPresented: $showSettings)
             } else if showGame {
                 GameBoardView(showGame: $showGame)
             } else {
@@ -41,7 +31,6 @@ struct ContentView: View {
         .animation(.easeInOut, value: hasSeenOnboarding)
         .animation(.easeInOut, value: showGame)
         .animation(.easeInOut, value: showSettings)
-        .animation(.easeInOut, value: showOnboardingAgain)
     }
 }
 
