@@ -252,6 +252,7 @@ struct GameBoardView: View {
                 // Disc if present
                 if case .filled(let player) = game.board[row][col] {
                     let isWinningCell = isPartOfWinningLine(row: row, col: col)
+                    let isAnimating = animatingDiscs.contains(where: { $0.row == row && $0.col == col })
                     
                     Circle()
                         .fill(player.color)
@@ -266,6 +267,7 @@ struct GameBoardView: View {
                             isWinningCell ? .easeInOut(duration: 0.5).repeatForever(autoreverses: true) : .default,
                             value: showWinAnimation
                         )
+                        .opacity(isAnimating ? 0 : 1)
                 }
             }
         }
