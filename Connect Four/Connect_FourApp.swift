@@ -14,6 +14,7 @@ struct Connect_FourApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .ignoresSafeArea()
         }
     }
 }

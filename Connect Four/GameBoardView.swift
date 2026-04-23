@@ -42,8 +42,6 @@ struct GameBoardView: View {
                 }
                 
                 // Centered content
-                VStack {
-                    Spacer()
                     HStack(spacing: 20) {
                         // Left sidebar with controls
                         sidebarView(cellSize: cellSize)
@@ -61,11 +59,7 @@ struct GameBoardView: View {
                             )
                     }
                     .padding(.horizontal, 20)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .padding(.top, 14)
         }
         .statusBar(hidden: true)
     }
