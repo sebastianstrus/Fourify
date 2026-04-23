@@ -57,7 +57,7 @@ struct SettingsView: View {
                     ScrollView {
                         VStack(spacing: 30) {
                             // Player Colors Section
-                            VStack(alignment: .leading, spacing: 20) {
+                            VStack(alignment: .leading, spacing: 10) {
                                 Text("Player Colors")
                                     .font(.title2)
                                     .fontWeight(.semibold)
@@ -65,7 +65,7 @@ struct SettingsView: View {
                                     .padding(.horizontal)
                                 
                                 // Player 1 Color
-                                VStack(alignment: .leading, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 0) {
                                     Text("Player 1")
                                         .font(.headline)
                                         .foregroundColor(.white.opacity(0.8))
@@ -87,12 +87,12 @@ struct SettingsView: View {
                                                 .opacity(color == settings.player2Color ? 0.3 : 1.0)
                                             }
                                         }
-                                        .padding(.horizontal)
+                                        .padding()
                                     }
                                 }
                                 
                                 // Player 2 Color
-                                VStack(alignment: .leading, spacing: 12) {
+                                VStack(alignment: .leading, spacing: 0) {
                                     Text("Player 2")
                                         .font(.headline)
                                         .foregroundColor(.white.opacity(0.8))
@@ -114,7 +114,7 @@ struct SettingsView: View {
                                                 .opacity(color == settings.player1Color ? 0.3 : 1.0)
                                             }
                                         }
-                                        .padding(.horizontal)
+                                        .padding()
                                     }
                                 }
                             }
