@@ -22,7 +22,7 @@ struct WelcomeView: View {
                 )
                 .ignoresSafeArea()
                 
-                VStack(spacing: 40) {
+                VStack {
                     Spacer()
                     
                     // Logo/Title

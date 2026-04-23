@@ -18,13 +18,17 @@ struct ContentView: View {
         ZStack {
             if showSplash {
                 SplashScreenView(isActive: $showSplash)
-            } else if !hasSeenOnboarding || showOnboardingAgain {
+            } else if !hasSeenOnboarding {
                 OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
-                    .onChange(of: hasSeenOnboarding) { _, newValue in
-                        if newValue && showOnboardingAgain {
+            } else if showOnboardingAgain {
+                OnboardingView(hasSeenOnboarding: Binding(
+                    get: { true },
+                    set: { newValue in
+                        if newValue {
                             showOnboardingAgain = false
                         }
                     }
+                ))
             } else if showSettings {
                 SettingsView(isPresented: $showSettings, showOnboarding: $showOnboardingAgain)
             } else if showGame {

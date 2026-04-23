@@ -41,7 +41,7 @@ struct SettingsView: View {
                         Spacer()
                         
                         Text("Settings")
-                            .font(.title)
+                            .font(.title3)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
                         
@@ -205,19 +205,19 @@ struct ColorSelectionButton: View {
     
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 8) {
+            VStack(spacing: 6) {
                 Circle()
                     .fill(color.color)
-                    .frame(width: 60, height: 60)
+                    .frame(width: 50, height: 50)
                     .overlay(
                         Circle()
-                            .stroke(Color.white, lineWidth: isSelected ? 4 : 0)
+                            .stroke(Color.white, lineWidth: isSelected ? 3 : 0)
                     )
-                    .shadow(color: color.color.opacity(0.6), radius: isSelected ? 15 : 8)
-                    .scaleEffect(isSelected ? 1.1 : 1.0)
+                    .shadow(color: color.color.opacity(0.6), radius: isSelected ? 10 : 6)
+                    .scaleEffect(isSelected ? 1.0 : 1.0)
                 
                 Text(color.rawValue)
-                    .font(.caption)
+                    .font(.caption2)
                     .fontWeight(isSelected ? .bold : .regular)
                     .foregroundColor(.white)
             }
