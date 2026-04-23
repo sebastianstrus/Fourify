@@ -1,4 +1,4 @@
-# Connect Four - Setup Instructions
+# QuadLine - Setup Instructions
 
 ## Required Configuration
 
@@ -7,7 +7,7 @@
 **IMPORTANT: You MUST configure the project to support only landscape orientation:**
 
 1. Select the project in Xcode's Project Navigator (top of the file list)
-2. Select the "Connect Four" target
+2. Select the "QuadLine" target
 3. Go to the "General" tab
 4. Scroll down to "Deployment Info"
 5. Under "iPhone Orientation", **UNCHECK** "Portrait" 
@@ -51,7 +51,7 @@ Please add the following sound files to the project:
 
 1. Drag and drop the sound files into the Xcode project navigator
 2. Make sure "Copy items if needed" is checked
-3. Ensure the files are added to the "Connect Four" target
+3. Ensure the files are added to the "QuadLine" target
 4. The SoundManager will automatically detect and play these files
 
 ## Features

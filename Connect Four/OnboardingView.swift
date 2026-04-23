@@ -1,6 +1,6 @@
 //
 //  OnboardingView.swift
-//  Connect Four
+//  QuadLine
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -14,7 +14,7 @@ struct OnboardingView: View {
     private let pages = [
         OnboardingPage(
             icon: "gamecontroller.fill",
-            title: "Welcome to Connect Four",
+            title: "Welcome to QuadLine",
             description: "A classic strategy game for two players",
             color: Color.blue
         ),

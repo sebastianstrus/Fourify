@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  Connect Four
+//  QuadLine
 //
 //  Created by Sebastian Strus on 4/22/26.
 //

@@ -1,6 +1,6 @@
 //
 //  Connect_FourApp.swift
-//  Connect Four
+//  QuadLine
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct Connect_FourApp: App {
+struct QuadLineApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     var body: some Scene {
