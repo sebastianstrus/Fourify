@@ -48,10 +48,11 @@ struct SettingsView: View {
                         Spacer()
                         
                         Color.clear
-                            .frame(width: 60)
+                            .frame(width: 60, height: 20)
+                        
                     }
                     .padding(.horizontal)
-                    .padding(.top, 20)
+                    .padding(.top, 10)
                     
                     ScrollView {
                         VStack(spacing: 30) {
@@ -188,7 +189,7 @@ struct SettingsView: View {
                             
                             Spacer(minLength: 40)
                         }
-                        .padding(.top, 30)
+                        .padding(.top, 15)
                     }
                 }
             }
