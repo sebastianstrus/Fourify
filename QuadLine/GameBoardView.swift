@@ -354,15 +354,19 @@ struct GameBoardView: View {
         guard case .playing = game.gameState else { return }
         
         if let position = game.dropDisc(in: col) {
-            // Play sound and haptic
-            SoundManager.shared.playSound("drop")
+            // Play haptic only (sound will play after animation)
             SoundManager.shared.mediumHaptic()
             
             // Animate the disc falling
             animateDiscDrop(row: position.row, col: col, player: game.board[position.row][col], cellSize: cellSize, discSize: discSize)
             
+            // Play drop sound after animation completes
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                SoundManager.shared.playSound("drop")
+            }
+            
             // Check for game end
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.55) {
                 checkGameEnd()
             }
         } else {
