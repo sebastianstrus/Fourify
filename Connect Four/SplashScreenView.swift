@@ -65,15 +65,15 @@ struct SplashScreenView: View {
                         
                         // App title
                         VStack(spacing: 6) {
-                            Text("CONNECT")
+                            Text("QuadLine")
                                 .font(.system(size: 36, weight: .bold))
                                 .foregroundColor(.white)
                                 .tracking(5)
                             
-                            Text("FOUR")
-                                .font(.system(size: 36, weight: .bold))
-                                .foregroundColor(.blue)
-                                .tracking(5)
+//                            Text("FOUR")
+//                                .font(.system(size: 36, weight: .bold))
+//                                .foregroundColor(.blue)
+//                                .tracking(5)
                         }
                         .opacity(opacity)
                         .offset(y: showDiscs ? 0 : 20)
