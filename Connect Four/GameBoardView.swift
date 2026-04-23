@@ -42,23 +42,23 @@ struct GameBoardView: View {
                 }
                 
                 // Centered content
-                    HStack(spacing: 20) {
-                        // Left sidebar with controls
-                        sidebarView(cellSize: cellSize)
-                            .frame(width: sidebarWidth)
-                        
-                        // Game board container with win overlay
-                        gameBoard(cellSize: cellSize, discSize: discSize)
-                            .overlay(
-                                Group {
-                                    if showWinAnimation {
-                                        WinCelebrationView(winner: getWinner())
-                                            .transition(.scale.combined(with: .opacity))
-                                    }
+                HStack(spacing: 20) {
+                    // Left sidebar with controls
+                    sidebarView(cellSize: cellSize)
+                        .frame(width: sidebarWidth)
+                    
+                    // Game board container with win overlay
+                    gameBoard(cellSize: cellSize, discSize: discSize)
+                        .overlay(
+                            Group {
+                                if showWinAnimation {
+                                    WinCelebrationView(winner: getWinner())
+                                        .transition(.scale.combined(with: .opacity))
                                 }
-                            )
-                    }
-                    .padding(.horizontal, 20)
+                            }
+                        )
+                }
+                .padding(.horizontal, 20)
             }
         }
         .statusBar(hidden: true)
@@ -67,87 +67,82 @@ struct GameBoardView: View {
     // MARK: - Sidebar View
     private func sidebarView(cellSize: CGFloat) -> some View {
         VStack(spacing: 0) {
-                Spacer(minLength: 20)
-                
-                // Current player indicator
-                VStack(spacing: 10) {
-                    Text("Current Player")
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.white.opacity(0.8))
-                    
-                    Circle()
-                        .fill(game.currentPlayer.color)
-                        .frame(width: 60, height: 60)
-                        .shadow(color: game.currentPlayer.color.opacity(0.6), radius: 10)
-                        .overlay(
-                            Circle()
-                                .stroke(Color.white, lineWidth: 3)
-                        )
-                        .scaleEffect({
-                            if case .playing = game.gameState {
-                                return 1.0
-                            } else {
-                                return 0.8
-                            }
-                        }())
-                        .animation(.easeInOut(duration: 0.3), value: game.currentPlayer)
-                    
-//                    Text(game.currentPlayer.rawValue)
-//                        .font(.title3)
-//                        .fontWeight(.bold)
-//                        .foregroundColor(game.currentPlayer.color)
-                }
-                
-                Spacer(minLength: 15)
-                
-                // Status message - fixed height to prevent layout shift
-                statusMessage
-                    .frame(height: 90)
-                
-                Spacer(minLength: 15)
+            Spacer(minLength: 20)
             
-                // New Game button - only show during active gameplay, not when game is over
-                if case .playing = game.gameState {
-                    Button(action: {
-                        SoundManager.shared.selectionHaptic()
-                        // Only show confirmation if game has started (has moves)
-                        if game.moveHistory.isEmpty {
-                            // No moves made, just reset directly
-                            resetGame()
-                        } else {
-                            // Game in progress, ask for confirmation
-                            withAnimation {
-                                showResetConfirmation = true
-                            }
-                        }
-                    }) {
-                        HStack {
-                            Image(systemName: "plus.circle.fill")
-                            Text("New Game")
-                        }
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 10)
-                        .background(
-                            Capsule()
-                                .fill(Color.white.opacity(0.2))
-                        )
-                    }
-                    .alert("New Game", isPresented: $showResetConfirmation) {
-                        Button("Cancel", role: .cancel) { }
-                        Button("New Game", role: .destructive) {
-                            resetGame()
-                        }
-                    } message: {
-                        Text("Are you sure you want to start a new game? Current progress will be lost.")
-                    }
-                }
+            // Current player indicator
+            VStack(spacing: 10) {
+                Text("Current Player")
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.white.opacity(0.8))
                 
-                Spacer(minLength: 20)
+                Circle()
+                    .fill(game.currentPlayer.color)
+                    .frame(width: 60, height: 60)
+                    .shadow(color: game.currentPlayer.color.opacity(0.6), radius: 10)
+                    .overlay(
+                        Circle()
+                            .stroke(Color.white, lineWidth: 3)
+                    )
+                    .scaleEffect({
+                        if case .playing = game.gameState {
+                            return 1.0
+                        } else {
+                            return 0.8
+                        }
+                    }())
+                    .animation(.easeInOut(duration: 0.3), value: game.currentPlayer)
             }
+            
+            Spacer(minLength: 15)
+            
+            // Status message - fixed height to prevent layout shift
+            statusMessage
+                .frame(height: 90)
+            
+            Spacer(minLength: 15)
+            
+            // New Game button - only show during active gameplay, not when game is over
+            if case .playing = game.gameState {
+                Button(action: {
+                    SoundManager.shared.selectionHaptic()
+                    // Only show confirmation if game has started (has moves)
+                    if game.moveHistory.isEmpty {
+                        // No moves made, just reset directly
+                        resetGame()
+                    } else {
+                        // Game in progress, ask for confirmation
+                        withAnimation {
+                            showResetConfirmation = true
+                        }
+                    }
+                }) {
+                    HStack {
+                        Image(systemName: "plus.circle.fill")
+                        Text("New Game")
+                    }
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(
+                        Capsule()
+                            .fill(Color.white.opacity(0.2))
+                    )
+                }
+                .alert("New Game", isPresented: $showResetConfirmation) {
+                    Button("Cancel", role: .cancel) { }
+                    Button("New Game", role: .destructive) {
+                        resetGame()
+                    }
+                } message: {
+                    Text("Are you sure you want to start a new game? Current progress will be lost.")
+                }
+            }
+            
+            Spacer(minLength: 20)
+        }
     }
     
     // MARK: - Header View (deprecated - kept for compatibility)
@@ -472,11 +467,9 @@ struct WinCelebrationView: View {
     
     var body: some View {
         ZStack {
-            // Semi-transparent background - only covers the board area
             RoundedRectangle(cornerRadius: 15)
                 .fill(Color.black.opacity(0.7))
             
-            // Celebration elements
             VStack(spacing: 15) {
                 Text("Victory!")
                     .font(.system(size: 50, weight: .bold))
