@@ -42,24 +42,29 @@ struct GameBoardView: View {
                 }
                 
                 // Centered content
-                HStack(spacing: 20) {
-                    // Left sidebar with controls
-                    sidebarView(cellSize: cellSize)
-                        .frame(width: sidebarWidth)
-                    
-                    // Game board container with win overlay
-                    gameBoard(cellSize: cellSize, discSize: discSize)
-                        .overlay(
-                            Group {
-                                if showWinAnimation {
-                                    WinCelebrationView(winner: getWinner())
-                                        .transition(.scale.combined(with: .opacity))
+                VStack {
+                    Spacer()
+                    HStack(spacing: 20) {
+                        // Left sidebar with controls
+                        sidebarView(cellSize: cellSize)
+                            .frame(width: sidebarWidth)
+                        
+                        // Game board container with win overlay
+                        gameBoard(cellSize: cellSize, discSize: discSize)
+                            .overlay(
+                                Group {
+                                    if showWinAnimation {
+                                        WinCelebrationView(winner: getWinner())
+                                            .transition(.scale.combined(with: .opacity))
+                                    }
                                 }
-                            }
-                        )
+                            )
+                    }
+                    .padding(.horizontal, 20)
+                    Spacer()
                 }
-                .padding(.horizontal, 20)
             }
+            .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .statusBar(hidden: true)
     }
@@ -67,135 +72,82 @@ struct GameBoardView: View {
     // MARK: - Sidebar View
     private func sidebarView(cellSize: CGFloat) -> some View {
         VStack(spacing: 0) {
-            Spacer(minLength: 20)
-            
-            // Current player indicator
-            VStack(spacing: 10) {
-                Text("Current Player")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.white.opacity(0.8))
+                Spacer(minLength: 20)
                 
-                Circle()
-                    .fill(game.currentPlayer.color)
-                    .frame(width: 60, height: 60)
-                    .shadow(color: game.currentPlayer.color.opacity(0.6), radius: 10)
-                    .overlay(
-                        Circle()
-                            .stroke(Color.white, lineWidth: 3)
-                    )
-                    .scaleEffect({
-                        if case .playing = game.gameState {
-                            return 1.0
-                        } else {
-                            return 0.8
-                        }
-                    }())
-                    .animation(.easeInOut(duration: 0.3), value: game.currentPlayer)
-            }
-            
-            Spacer(minLength: 15)
-            
-            // Status message - fixed height to prevent layout shift
-            statusMessage
-                .frame(height: 90)
-            
-            Spacer(minLength: 15)
-            
-            // New Game button - only show during active gameplay, not when game is over
-            if case .playing = game.gameState {
-                Button(action: {
-                    SoundManager.shared.selectionHaptic()
-                    // Only show confirmation if game has started (has moves)
-                    if game.moveHistory.isEmpty {
-                        // No moves made, just reset directly
-                        resetGame()
-                    } else {
-                        // Game in progress, ask for confirmation
-                        withAnimation {
-                            showResetConfirmation = true
-                        }
-                    }
-                }) {
-                    HStack {
-                        Image(systemName: "plus.circle.fill")
-                        Text("New Game")
-                    }
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 10)
-                    .background(
-                        Capsule()
-                            .fill(Color.white.opacity(0.2))
-                    )
+                // Current player indicator
+                VStack(spacing: 10) {
+                    Text("Current Player")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white.opacity(0.8))
+                    
+                    Circle()
+                        .fill(game.currentPlayer.color)
+                        .frame(width: 60, height: 60)
+                        .shadow(color: game.currentPlayer.color.opacity(0.6), radius: 10)
+                        .overlay(
+                            Circle()
+                                .stroke(Color.white, lineWidth: 3)
+                        )
+                        .scaleEffect({
+                            if case .playing = game.gameState {
+                                return 1.0
+                            } else {
+                                return 0.8
+                            }
+                        }())
+                        .animation(.easeInOut(duration: 0.3), value: game.currentPlayer)
                 }
-                .alert("New Game", isPresented: $showResetConfirmation) {
-                    Button("Cancel", role: .cancel) { }
-                    Button("New Game", role: .destructive) {
-                        resetGame()
-                    }
-                } message: {
-                    Text("Are you sure you want to start a new game? Current progress will be lost.")
-                }
-            }
-            
-            Spacer(minLength: 20)
-        }
-    }
-    
-    // MARK: - Header View (deprecated - kept for compatibility)
-    private func headerView(cellSize: CGFloat) -> some View {
-        let isCompact = cellSize < 60
-        return HStack {
-            // Current player indicator
-            HStack(spacing: isCompact ? 10 : 15) {
-                Text("Current Player:")
-                    .font(isCompact ? .headline : .title2)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.white)
                 
-                Circle()
-                    .fill(game.currentPlayer.color)
-                    .frame(width: isCompact ? 30 : 40, height: isCompact ? 30 : 40)
-                    .shadow(color: game.currentPlayer.color.opacity(0.6), radius: 10)
-                    .overlay(
-                        Circle()
-                            .stroke(Color.white, lineWidth: isCompact ? 2 : 3)
-                    )
-                    .scaleEffect({
-                        if case .playing = game.gameState {
-                            return 1.0
+                Spacer(minLength: 15)
+                
+                // Status message - fixed height to prevent layout shift
+                statusMessage
+                    .frame(height: 90)
+                
+                Spacer(minLength: 15)
+            
+                // New Game button - only show during active gameplay, not when game is over
+                if case .playing = game.gameState {
+                    Button(action: {
+                        SoundManager.shared.selectionHaptic()
+                        // Only show confirmation if game has started (has moves)
+                        if game.moveHistory.isEmpty {
+                            // No moves made, just reset directly
+                            resetGame()
                         } else {
-                            return 0.8
+                            // Game in progress, ask for confirmation
+                            withAnimation {
+                                showResetConfirmation = true
+                            }
                         }
-                    }())
-                    .animation(.easeInOut(duration: 0.3), value: game.currentPlayer)
-            }
-            
-            Spacer()
-            
-            // Reset button
-            Button(action: {
-                showResetConfirmation = true
-            }) {
-                Image(systemName: "arrow.clockwise.circle.fill")
-                    .font(.system(size: isCompact ? 30 : 40))
-                    .foregroundColor(.white)
-                    .shadow(color: .black.opacity(0.3), radius: 5)
-            }
-            .alert("Reset Game", isPresented: $showResetConfirmation) {
-                Button("Cancel", role: .cancel) { }
-                Button("Reset", role: .destructive) {
-                    resetGame()
+                    }) {
+                        HStack {
+                            Image(systemName: "plus.circle.fill")
+                            Text("New Game")
+                        }
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(
+                            Capsule()
+                                .fill(Color.white.opacity(0.2))
+                        )
+                    }
+                    .alert("New Game", isPresented: $showResetConfirmation) {
+                        Button("Cancel", role: .cancel) { }
+                        Button("New Game", role: .destructive) {
+                            resetGame()
+                        }
+                    } message: {
+                        Text("Are you sure you want to start a new game? Current progress will be lost.")
+                    }
                 }
-            } message: {
-                Text("Are you sure you want to start a new game?")
+                
+                Spacer(minLength: 20)
             }
-        }
-        .padding(.horizontal, isCompact ? 20 : 40)
-        .padding(.top, isCompact ? 10 : 20)
     }
     
     // MARK: - Game Board
@@ -203,75 +155,111 @@ struct GameBoardView: View {
         let spacing: CGFloat = cellSize > 60 ? 8 : 6
         let padding: CGFloat = cellSize > 60 ? 15 : 10
         
-        return ZStack {
-            // Board background
-            RoundedRectangle(cornerRadius: 15)
-                .fill(Color(hex: "0f3460"))
-                .shadow(color: .black.opacity(0.4), radius: 15, y: 8)
+        return ZStack(alignment: .topLeading) {
+            // Layer 1: Background area with discs (behind board)
+            ZStack {
+                // Background color
+                RoundedRectangle(cornerRadius: 15)
+                    .fill(Color(hex: "16213e"))
+                
+                // All discs (both animated and static)
+                VStack(spacing: spacing) {
+                    ForEach(0..<GameModel.rows, id: \.self) { row in
+                        HStack(spacing: spacing) {
+                            ForEach(0..<GameModel.columns, id: \.self) { col in
+                                // Static disc if present
+                                ZStack {
+                                    if case .filled(let player) = game.board[row][col] {
+                                        let isWinningCell = isPartOfWinningLine(row: row, col: col)
+                                        let isAnimating = animatingDiscs.contains(where: { $0.row == row && $0.col == col })
+                                        
+                                        Circle()
+                                            .fill(player.color)
+                                            .frame(width: discSize, height: discSize)
+                                            .shadow(color: player.color.opacity(0.6), radius: isWinningCell ? 15 : 8)
+                                            .overlay(
+                                                Circle()
+                                                    .stroke(Color.white.opacity(isWinningCell ? 1.0 : 0.0), lineWidth: cellSize > 60 ? 4 : 2)
+                                            )
+                                            .scaleEffect(isWinningCell && showWinAnimation ? 1.1 : 1.0)
+                                            .animation(
+                                                isWinningCell ? .easeInOut(duration: 0.5).repeatForever(autoreverses: true) : .default,
+                                                value: showWinAnimation
+                                            )
+                                            .opacity(isAnimating ? 0 : 1)
+                                    }
+                                }
+                                .frame(width: cellSize, height: cellSize)
+                            }
+                        }
+                    }
+                }
+                .padding(padding)
+                
+                // Animated falling discs
+                ForEach(animatingDiscs) { disc in
+                    Circle()
+                        .fill(disc.player.color)
+                        .frame(width: discSize, height: discSize)
+                        .shadow(color: disc.player.color.opacity(0.6), radius: 6)
+                        .position(
+                            x: padding + cellSize / 2 + CGFloat(disc.col) * (cellSize + spacing),
+                            y: disc.offset
+                        )
+                }
+            }
+            .allowsHitTesting(false)
             
+            // Layer 2: Blue board with holes on top
+            Canvas { context, size in
+                // Draw the blue board background
+                let rect = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 15)
+                context.fill(rect, with: .color(Color(hex: "0f3460")))
+                
+                // Cut out circles for holes
+                context.blendMode = .destinationOut
+                
+                for row in 0..<GameModel.rows {
+                    for col in 0..<GameModel.columns {
+                        let x = padding + CGFloat(col) * (cellSize + spacing) + cellSize / 2
+                        let y = padding + CGFloat(row) * (cellSize + spacing) + cellSize / 2
+                        
+                        let circlePath = Path(ellipseIn: CGRect(
+                            x: x - cellSize / 2,
+                            y: y - cellSize / 2,
+                            width: cellSize,
+                            height: cellSize
+                        ))
+                        
+                        context.fill(circlePath, with: .color(.white))
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .shadow(color: .black.opacity(0.4), radius: 15, y: 8)
+            
+            // Layer 3: Invisible tap buttons
             VStack(spacing: spacing) {
                 ForEach(0..<GameModel.rows, id: \.self) { row in
                     HStack(spacing: spacing) {
                         ForEach(0..<GameModel.columns, id: \.self) { col in
-                            cellView(row: row, col: col, cellSize: cellSize, discSize: discSize)
+                            Button(action: {
+                                handleCellTap(col: col, cellSize: cellSize, discSize: discSize)
+                            }) {
+                                Color.white.opacity(0.001)
+                                    .frame(width: cellSize, height: cellSize)
+                            }
+                            .buttonStyle(PlainButtonStyle())
                         }
                     }
                 }
             }
             .padding(padding)
-            
-            // Animated falling discs
-            ForEach(animatingDiscs) { disc in
-                Circle()
-                    .fill(disc.player.color)
-                    .frame(width: discSize, height: discSize)
-                    .shadow(color: disc.player.color.opacity(0.6), radius: 6)
-                    .position(
-                        x: padding + cellSize / 2 + CGFloat(disc.col) * (cellSize + spacing),
-                        y: disc.offset
-                    )
-            }
         }
         .frame(
             width: CGFloat(GameModel.columns) * cellSize + CGFloat(GameModel.columns - 1) * spacing + padding * 2,
             height: CGFloat(GameModel.rows) * cellSize + CGFloat(GameModel.rows - 1) * spacing + padding * 2
         )
-    }
-    
-    // MARK: - Cell View
-    private func cellView(row: Int, col: Int, cellSize: CGFloat, discSize: CGFloat) -> some View {
-        Button(action: {
-            handleCellTap(col: col, cellSize: cellSize, discSize: discSize)
-        }) {
-            ZStack {
-                // Cell background - empty hole
-                Circle()
-                    .fill(Color(hex: "16213e"))
-                    .frame(width: cellSize, height: cellSize)
-                
-                // Disc if present
-                if case .filled(let player) = game.board[row][col] {
-                    let isWinningCell = isPartOfWinningLine(row: row, col: col)
-                    let isAnimating = animatingDiscs.contains(where: { $0.row == row && $0.col == col })
-                    
-                    Circle()
-                        .fill(player.color)
-                        .frame(width: discSize, height: discSize)
-                        .shadow(color: player.color.opacity(0.6), radius: isWinningCell ? 15 : 8)
-                        .overlay(
-                            Circle()
-                                .stroke(Color.white.opacity(isWinningCell ? 1.0 : 0.0), lineWidth: cellSize > 60 ? 4 : 2)
-                        )
-                        .scaleEffect(isWinningCell && showWinAnimation ? 1.1 : 1.0)
-                        .animation(
-                            isWinningCell ? .easeInOut(duration: 0.5).repeatForever(autoreverses: true) : .default,
-                            value: showWinAnimation
-                        )
-                        .opacity(isAnimating ? 0 : 1)
-                }
-            }
-        }
-        .buttonStyle(PlainButtonStyle())
     }
     
     // MARK: - Status Message
@@ -380,7 +368,7 @@ struct GameBoardView: View {
         
         animatingDiscs.append(disc)
         
-        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
+        withAnimation(.spring(response: 0.5, dampingFraction: 0.75)) {
             if let index = animatingDiscs.firstIndex(where: { $0.id == disc.id }) {
                 animatingDiscs[index].offset = endY
             }
@@ -469,9 +457,11 @@ struct WinCelebrationView: View {
     
     var body: some View {
         ZStack {
+            // Semi-transparent background - only covers the board area
             RoundedRectangle(cornerRadius: 15)
                 .fill(Color.black.opacity(0.7))
             
+            // Celebration elements
             VStack(spacing: 15) {
                 Text("Victory!")
                     .font(.system(size: 50, weight: .bold))
