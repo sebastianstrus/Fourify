@@ -360,8 +360,8 @@ struct GameBoardView: View {
             // Animate the disc falling
             animateDiscDrop(row: position.row, col: col, player: game.board[position.row][col], cellSize: cellSize, discSize: discSize)
             
-            // Play drop sound after animation completes
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            // Play drop sound after animation completes (on background thread to avoid lag)
+            DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + 0.30) {
                 SoundManager.shared.playSound("drop")
             }
             
