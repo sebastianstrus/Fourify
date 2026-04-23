@@ -227,14 +227,14 @@ struct GameBoardView: View {
                     .frame(width: discSize, height: discSize)
                     .shadow(color: disc.player.color.opacity(0.6), radius: 6)
                     .position(
-                        x: CGFloat(disc.col) * (cellSize + spacing) + cellSize / 2 + padding,
+                        x: padding + cellSize / 2 + CGFloat(disc.col) * (cellSize + spacing),
                         y: disc.offset
                     )
             }
         }
         .frame(
-            width: CGFloat(GameModel.columns) * (cellSize + spacing) + padding * 2,
-            height: CGFloat(GameModel.rows) * (cellSize + spacing) + padding * 2
+            width: CGFloat(GameModel.columns) * cellSize + CGFloat(GameModel.columns - 1) * spacing + padding * 2,
+            height: CGFloat(GameModel.rows) * cellSize + CGFloat(GameModel.rows - 1) * spacing + padding * 2
         )
     }
     
