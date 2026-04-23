@@ -131,6 +131,41 @@ struct SettingsView: View {
                             )
                             .padding(.horizontal)
                             
+                            // Language Section
+                            VStack(alignment: .leading, spacing: 15) {
+                                Text("Language", comment: "Language section")
+                                    .font(.title2)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal)
+                                
+                                Button(action: {
+                                    SoundManager.shared.selectionHaptic()
+                                    openAppSettings()
+                                }) {
+                                    HStack {
+                                        Image(systemName: "globe")
+                                            .font(.title3)
+                                            .foregroundColor(.white)
+                                        Text("App Language", comment: "App language button")
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                        Spacer()
+                                        Text(currentLanguageName)
+                                            .font(.subheadline)
+                                            .foregroundColor(.white.opacity(0.7))
+                                        Image(systemName: "chevron.right")
+                                            .foregroundColor(.white.opacity(0.5))
+                                    }
+                                    .padding()
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 15)
+                                            .fill(Color.white.opacity(0.1))
+                                    )
+                                }
+                                .padding(.horizontal)
+                            }
+                            
                             // Sound Section
                             VStack(alignment: .leading, spacing: 15) {
                                 Text("Audio", comment: "Audio section")
@@ -230,6 +265,25 @@ struct SettingsView: View {
                     }
                 }
             ))
+        }
+    }
+    
+    // MARK: - Helper Methods
+    private var currentLanguageName: String {
+        let currentLocale = Locale.current
+        let languageCode = currentLocale.language.languageCode?.identifier ?? "en"
+        
+        // Get the localized name in the current language
+        if let localizedName = currentLocale.localizedString(forLanguageCode: languageCode) {
+            return localizedName.capitalized
+        }
+        
+        return "English"
+    }
+    
+    private func openAppSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            UIApplication.shared.open(url)
         }
     }
 }
