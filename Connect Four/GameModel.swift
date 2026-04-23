@@ -9,13 +9,14 @@ import SwiftUI
 
 // Player representation
 enum Player: String {
-    case red = "Red"
-    case yellow = "Yellow"
+    case player1 = "Player 1"
+    case player2 = "Player 2"
     
     var color: Color {
+        let settings = GameSettings.shared
         switch self {
-        case .red: return .red
-        case .yellow: return .yellow
+        case .player1: return settings.player1Color.color
+        case .player2: return settings.player2Color.color
         }
     }
 }
@@ -46,7 +47,7 @@ class GameModel {
     
     init() {
         board = Array(repeating: Array(repeating: .empty, count: GameModel.columns), count: GameModel.rows)
-        currentPlayer = .red
+        currentPlayer = .player1
         gameState = .playing
     }
     
@@ -68,7 +69,7 @@ class GameModel {
                     gameState = .draw
                 } else {
                     // Switch player
-                    currentPlayer = currentPlayer == .red ? .yellow : .red
+                    currentPlayer = currentPlayer == .player1 ? .player2 : .player1
                 }
                 
                 return (row, column)
@@ -150,7 +151,7 @@ class GameModel {
     // Reset the game
     func resetGame() {
         board = Array(repeating: Array(repeating: .empty, count: GameModel.columns), count: GameModel.rows)
-        currentPlayer = .red
+        currentPlayer = .player1
         gameState = .playing
         moveHistory.removeAll()
     }

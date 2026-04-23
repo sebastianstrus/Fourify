@@ -14,7 +14,7 @@ struct QuadLineApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .ignoresSafeArea()
+                .ignoresSafeArea(edges: .vertical)
         }
     }
 }

@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct GameBoardView: View {
+    @Binding var showGame: Bool
     @State private var game = GameModel()
     @State private var animatingDiscs: [AnimatedDisc] = []
     @State private var showWinAnimation = false
@@ -72,6 +73,26 @@ struct GameBoardView: View {
     // MARK: - Sidebar View
     private func sidebarView(cellSize: CGFloat) -> some View {
         VStack(spacing: 0) {
+                // Back button
+                HStack {
+                    Button(action: {
+                        SoundManager.shared.selectionHaptic()
+                        withAnimation {
+                            showGame = false
+                        }
+                    }) {
+                        HStack {
+                            Image(systemName: "chevron.left")
+                            Text("Menu")
+                        }
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white.opacity(0.8))
+                    }
+                    Spacer()
+                }
+                .padding(.bottom, 20)
+                
                 Spacer(minLength: 20)
                 
                 // Current player indicator
@@ -525,5 +546,5 @@ extension Color {
 }
 
 #Preview {
-    GameBoardView()
+    GameBoardView(showGame: .constant(true))
 }

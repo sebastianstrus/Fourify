@@ -10,19 +10,34 @@ import SwiftUI
 struct ContentView: View {
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var showSplash = true
+    @State private var showGame = false
+    @State private var showSettings = false
+    @State private var showOnboardingAgain = false
     
     var body: some View {
         ZStack {
             if showSplash {
                 SplashScreenView(isActive: $showSplash)
-            } else if !hasSeenOnboarding {
+            } else if !hasSeenOnboarding || showOnboardingAgain {
                 OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
+                    .onChange(of: hasSeenOnboarding) { _, newValue in
+                        if newValue && showOnboardingAgain {
+                            showOnboardingAgain = false
+                        }
+                    }
+            } else if showSettings {
+                SettingsView(isPresented: $showSettings, showOnboarding: $showOnboardingAgain)
+            } else if showGame {
+                GameBoardView(showGame: $showGame)
             } else {
-                GameBoardView()
+                WelcomeView(showGame: $showGame, showSettings: $showSettings)
             }
         }
         .animation(.easeInOut, value: showSplash)
         .animation(.easeInOut, value: hasSeenOnboarding)
+        .animation(.easeInOut, value: showGame)
+        .animation(.easeInOut, value: showSettings)
+        .animation(.easeInOut, value: showOnboardingAgain)
     }
 }
 

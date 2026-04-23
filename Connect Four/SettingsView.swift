@@ -1,0 +1,231 @@
+//
+//  SettingsView.swift
+//  QuadLine
+//
+//  Created by Sebastian Strus on 4/22/26.
+//
+
+import SwiftUI
+
+struct SettingsView: View {
+    @Binding var isPresented: Bool
+    @Binding var showOnboarding: Bool
+    @State private var settings = GameSettings.shared
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                // Background gradient
+                LinearGradient(
+                    colors: [Color(hex: "1a1a2e"), Color(hex: "16213e")],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .ignoresSafeArea()
+                
+                VStack(spacing: 0) {
+                    // Header
+                    HStack {
+                        Button(action: {
+                            SoundManager.shared.selectionHaptic()
+                            withAnimation {
+                                isPresented = false
+                            }
+                        }) {
+                            Image(systemName: "chevron.left")
+                                .font(.title2)
+                                .foregroundColor(.white)
+                                .padding()
+                        }
+                        
+                        Spacer()
+                        
+                        Text("Settings")
+                            .font(.title)
+                            .fontWeight(.bold)
+                            .foregroundColor(.white)
+                        
+                        Spacer()
+                        
+                        Color.clear
+                            .frame(width: 60)
+                    }
+                    .padding(.horizontal)
+                    .padding(.top, 20)
+                    
+                    ScrollView {
+                        VStack(spacing: 30) {
+                            // Player Colors Section
+                            VStack(alignment: .leading, spacing: 20) {
+                                Text("Player Colors")
+                                    .font(.title2)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal)
+                                
+                                // Player 1 Color
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text("Player 1")
+                                        .font(.headline)
+                                        .foregroundColor(.white.opacity(0.8))
+                                        .padding(.horizontal)
+                                    
+                                    ScrollView(.horizontal, showsIndicators: false) {
+                                        HStack(spacing: 15) {
+                                            ForEach(PlayerColor.allCases, id: \.self) { color in
+                                                ColorSelectionButton(
+                                                    color: color,
+                                                    isSelected: settings.player1Color == color,
+                                                    action: {
+                                                        SoundManager.shared.selectionHaptic()
+                                                        if color != settings.player2Color {
+                                                            settings.player1Color = color
+                                                        }
+                                                    }
+                                                )
+                                                .opacity(color == settings.player2Color ? 0.3 : 1.0)
+                                            }
+                                        }
+                                        .padding(.horizontal)
+                                    }
+                                }
+                                
+                                // Player 2 Color
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text("Player 2")
+                                        .font(.headline)
+                                        .foregroundColor(.white.opacity(0.8))
+                                        .padding(.horizontal)
+                                    
+                                    ScrollView(.horizontal, showsIndicators: false) {
+                                        HStack(spacing: 15) {
+                                            ForEach(PlayerColor.allCases, id: \.self) { color in
+                                                ColorSelectionButton(
+                                                    color: color,
+                                                    isSelected: settings.player2Color == color,
+                                                    action: {
+                                                        SoundManager.shared.selectionHaptic()
+                                                        if color != settings.player1Color {
+                                                            settings.player2Color = color
+                                                        }
+                                                    }
+                                                )
+                                                .opacity(color == settings.player1Color ? 0.3 : 1.0)
+                                            }
+                                        }
+                                        .padding(.horizontal)
+                                    }
+                                }
+                            }
+                            .padding(.vertical)
+                            .background(
+                                RoundedRectangle(cornerRadius: 15)
+                                    .fill(Color.white.opacity(0.1))
+                            )
+                            .padding(.horizontal)
+                            
+                            // Sound Section
+                            VStack(alignment: .leading, spacing: 15) {
+                                Text("Audio")
+                                    .font(.title2)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal)
+                                
+                                Toggle(isOn: $settings.soundEnabled) {
+                                    HStack {
+                                        Image(systemName: settings.soundEnabled ? "speaker.wave.3.fill" : "speaker.slash.fill")
+                                            .font(.title3)
+                                            .foregroundColor(.white)
+                                        Text("Sound Effects")
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                    }
+                                }
+                                .tint(.blue)
+                                .padding()
+                                .background(
+                                    RoundedRectangle(cornerRadius: 15)
+                                        .fill(Color.white.opacity(0.1))
+                                )
+                                .padding(.horizontal)
+                            }
+                            
+                            // About Section
+                            VStack(alignment: .leading, spacing: 15) {
+                                Text("About")
+                                    .font(.title2)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.white)
+                                    .padding(.horizontal)
+                                
+                                Button(action: {
+                                    SoundManager.shared.selectionHaptic()
+                                    withAnimation {
+                                        showOnboarding = true
+                                        isPresented = false
+                                    }
+                                }) {
+                                    HStack {
+                                        Image(systemName: "info.circle.fill")
+                                            .font(.title3)
+                                            .foregroundColor(.white)
+                                        Text("View Tutorial")
+                                            .font(.headline)
+                                            .foregroundColor(.white)
+                                        Spacer()
+                                        Image(systemName: "chevron.right")
+                                            .foregroundColor(.white.opacity(0.5))
+                                    }
+                                    .padding()
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 15)
+                                            .fill(Color.white.opacity(0.1))
+                                    )
+                                }
+                                .padding(.horizontal)
+                            }
+                            
+                            Spacer(minLength: 40)
+                        }
+                        .padding(.top, 30)
+                    }
+                }
+            }
+        }
+        .statusBar(hidden: true)
+    }
+}
+
+// Color Selection Button Component
+struct ColorSelectionButton: View {
+    let color: PlayerColor
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                Circle()
+                    .fill(color.color)
+                    .frame(width: 60, height: 60)
+                    .overlay(
+                        Circle()
+                            .stroke(Color.white, lineWidth: isSelected ? 4 : 0)
+                    )
+                    .shadow(color: color.color.opacity(0.6), radius: isSelected ? 15 : 8)
+                    .scaleEffect(isSelected ? 1.1 : 1.0)
+                
+                Text(color.rawValue)
+                    .font(.caption)
+                    .fontWeight(isSelected ? .bold : .regular)
+                    .foregroundColor(.white)
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
+    }
+}
+
+#Preview {
+    SettingsView(isPresented: .constant(true), showOnboarding: .constant(false))
+}
