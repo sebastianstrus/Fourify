@@ -18,6 +18,10 @@ enum PlayerColor: String, CaseIterable, Codable {
     case pink = "Pink"
     case cyan = "Cyan"
     
+    var localizedName: String {
+        String(localized: String.LocalizationValue(rawValue))
+    }
+    
     var color: Color {
         switch self {
         case .red: return .red

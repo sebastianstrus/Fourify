@@ -46,7 +46,7 @@ struct SettingsView: View {
                         
                         Spacer()
                         
-                        Text("Settings")
+                        Text("Settings", comment: "Settings title")
                             .font(.title3)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
@@ -64,7 +64,7 @@ struct SettingsView: View {
                         VStack(spacing: 30) {
                             // Player Colors Section
                             VStack(alignment: .leading, spacing: 10) {
-                                Text("Player Colors")
+                                Text("Player Colors", comment: "Player colors section")
                                     .font(.title2)
                                     .fontWeight(.semibold)
                                     .foregroundColor(.white)
@@ -72,7 +72,7 @@ struct SettingsView: View {
                                 
                                 // Player 1 Color
                                 VStack(alignment: .leading, spacing: 0) {
-                                    Text("Player 1")
+                                    Text("Player 1", comment: "Player 1 label")
                                         .font(.headline)
                                         .foregroundColor(.white.opacity(0.8))
                                         .padding(.horizontal)
@@ -99,7 +99,7 @@ struct SettingsView: View {
                                 
                                 // Player 2 Color
                                 VStack(alignment: .leading, spacing: 0) {
-                                    Text("Player 2")
+                                    Text("Player 2", comment: "Player 2 label")
                                         .font(.headline)
                                         .foregroundColor(.white.opacity(0.8))
                                         .padding(.horizontal)
@@ -133,7 +133,7 @@ struct SettingsView: View {
                             
                             // Sound Section
                             VStack(alignment: .leading, spacing: 15) {
-                                Text("Audio")
+                                Text("Audio", comment: "Audio section")
                                     .font(.title2)
                                     .fontWeight(.semibold)
                                     .foregroundColor(.white)
@@ -144,7 +144,7 @@ struct SettingsView: View {
                                         Image(systemName: settings.soundEnabled ? "speaker.wave.3.fill" : "speaker.slash.fill")
                                             .font(.title3)
                                             .foregroundColor(.white)
-                                        Text("Sound Effects")
+                                        Text("Sound Effects", comment: "Sound effects toggle")
                                             .font(.headline)
                                             .foregroundColor(.white)
                                     }
@@ -160,7 +160,7 @@ struct SettingsView: View {
                             
                             // About Section
                             VStack(alignment: .leading, spacing: 15) {
-                                Text("About")
+                                Text("About", comment: "About section")
                                     .font(.title2)
                                     .fontWeight(.semibold)
                                     .foregroundColor(.white)
@@ -177,7 +177,7 @@ struct SettingsView: View {
                                             Image(systemName: "info.circle.fill")
                                                 .font(.title3)
                                                 .foregroundColor(.white)
-                                            Text("View Tutorial")
+                                            Text("Intro Slides", comment: "Intro slides button")
                                                 .font(.headline)
                                                 .foregroundColor(.white)
                                             Spacer()
@@ -196,7 +196,7 @@ struct SettingsView: View {
                                         Image(systemName: "app.badge")
                                             .font(.title3)
                                             .foregroundColor(.white)
-                                        Text("Version")
+                                        Text("Version", comment: "Version label")
                                             .font(.headline)
                                             .foregroundColor(.white)
                                         Spacer()
@@ -253,7 +253,7 @@ struct ColorSelectionButton: View {
                     .shadow(color: color.color.opacity(0.6), radius: isSelected ? 10 : 6)
                     .scaleEffect(isSelected ? 1.0 : 1.0)
                 
-                Text(color.rawValue)
+                Text(color.localizedName)
                     .font(.caption2)
                     .fontWeight(isSelected ? .bold : .regular)
                     .foregroundColor(.white)

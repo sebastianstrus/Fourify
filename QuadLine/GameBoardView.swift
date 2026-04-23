@@ -83,7 +83,7 @@ struct GameBoardView: View {
                     }) {
                         HStack {
                             Image(systemName: "chevron.left")
-                            Text("Menu")
+                            Text("Menu", comment: "Menu button")
                         }
                         .font(.subheadline)
                         .fontWeight(.semibold)
@@ -97,7 +97,7 @@ struct GameBoardView: View {
                 
                 // Current player indicator
                 VStack(spacing: 10) {
-                    Text("Current Player")
+                    Text("Current Player", comment: "Current player label")
                         .font(.subheadline)
                         .fontWeight(.semibold)
                         .foregroundColor(.white.opacity(0.8))
@@ -145,7 +145,7 @@ struct GameBoardView: View {
                     }) {
                         HStack {
                             Image(systemName: "plus.circle.fill")
-                            Text("New Game")
+                            Text("New Game", comment: "New game button")
                         }
                         .font(.subheadline)
                         .fontWeight(.semibold)
@@ -157,13 +157,13 @@ struct GameBoardView: View {
                                 .fill(Color.white.opacity(0.2))
                         )
                     }
-                    .alert("New Game", isPresented: $showResetConfirmation) {
-                        Button("Cancel", role: .cancel) { }
-                        Button("New Game", role: .destructive) {
+                    .alert(String(localized: "New Game"), isPresented: $showResetConfirmation) {
+                        Button(String(localized: "Cancel"), role: .cancel) { }
+                        Button(String(localized: "New Game"), role: .destructive) {
                             resetGame()
                         }
                     } message: {
-                        Text("Are you sure you want to start a new game? Current progress will be lost.")
+                        Text("Are you sure you want to start a new game? Current progress will be lost.", comment: "New game confirmation message")
                     }
                 }
                 
@@ -292,12 +292,12 @@ struct GameBoardView: View {
                 
             case .won(let player, _):
                 VStack(spacing: 8) {
-                    Text("\(player.rawValue)")
+                    Text(player.localizedName)
                         .font(.title2)
                         .fontWeight(.bold)
                         .foregroundColor(player.color)
                     
-                    Text("Wins! 🎉")
+                    Text("Wins! 🎉", comment: "Win message")
                         .font(.headline)
                         .fontWeight(.semibold)
                         .foregroundColor(.white)
@@ -306,7 +306,7 @@ struct GameBoardView: View {
                         SoundManager.shared.selectionHaptic()
                         resetGame()
                     }) {
-                        Text("Play Again")
+                        Text("Play Again", comment: "Play again button")
                             .font(.subheadline)
                             .fontWeight(.semibold)
                             .foregroundColor(.white)
@@ -322,7 +322,7 @@ struct GameBoardView: View {
                 
             case .draw:
                 VStack(spacing: 8) {
-                    Text("It's a Draw!")
+                    Text("It's a Draw!", comment: "Draw message")
                         .font(.title2)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
@@ -331,7 +331,7 @@ struct GameBoardView: View {
                         SoundManager.shared.selectionHaptic()
                         resetGame()
                     }) {
-                        Text("Play Again")
+                        Text("Play Again", comment: "Play again button after draw")
                             .font(.subheadline)
                             .fontWeight(.semibold)
                             .foregroundColor(.white)
@@ -488,7 +488,7 @@ struct WinCelebrationView: View {
             
             // Celebration elements
             VStack(spacing: 15) {
-                Text("Victory!")
+                Text("Victory!", comment: "Victory message")
                     .font(.system(size: 50, weight: .bold))
                     .foregroundColor(.white)
                     .shadow(color: winner?.color.opacity(0.8) ?? .clear, radius: 20)

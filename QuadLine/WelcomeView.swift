@@ -37,13 +37,13 @@ struct WelcomeView: View {
                             }
                         }
                         
-                        Text("QUADLINE")
+                        Text("QUADLINE", comment: "App title")
                             .font(.system(size: 52, weight: .bold))
                             .foregroundColor(.white)
                             .tracking(8)
                             .shadow(color: .blue.opacity(0.5), radius: 10)
                         
-                        Text("Connect Four in a Row")
+                        Text("Connect Four in a Row", comment: "App subtitle")
                             .font(.system(size: 18, weight: .medium))
                             .foregroundColor(.white.opacity(0.8))
                             .tracking(2)
@@ -63,7 +63,7 @@ struct WelcomeView: View {
                             HStack {
                                 Image(systemName: "play.fill")
                                     .font(.title3)
-                                Text("Start Playing")
+                                Text("Start Playing", comment: "Start playing button")
                                     .font(.title3)
                                     .fontWeight(.semibold)
                             }
@@ -91,7 +91,7 @@ struct WelcomeView: View {
                             HStack {
                                 Image(systemName: "gearshape.fill")
                                     .font(.title3)
-                                Text("Settings")
+                                Text("Settings", comment: "Settings button")
                                     .font(.title3)
                                     .fontWeight(.semibold)
                             }

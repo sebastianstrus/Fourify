@@ -11,32 +11,34 @@ struct OnboardingView: View {
     @Binding var hasSeenOnboarding: Bool
     @State private var currentPage = 0
     
-    private let pages = [
-        OnboardingPage(
-            icon: "gamecontroller.fill",
-            title: "Welcome to QuadLine",
-            description: "A classic strategy game for two players",
-            color: Color.blue
-        ),
-        OnboardingPage(
-            icon: "circle.fill",
-            title: "How to Play",
-            description: "Take turns dropping discs into columns. Connect four of your color in a row to win!",
-            color: Color.red
-        ),
-        OnboardingPage(
-            icon: "line.diagonal",
-            title: "Win Conditions",
-            description: "Connect four discs horizontally, vertically, or diagonally",
-            color: Color.yellow
-        ),
-        OnboardingPage(
-            icon: "arrow.triangle.2.circlepath",
-            title: "Ready to Play?",
-            description: "Tap anywhere on a column to drop your disc. Good luck!",
-            color: Color.green
-        )
-    ]
+    private var pages: [OnboardingPage] {
+        [
+            OnboardingPage(
+                icon: "gamecontroller.fill",
+                title: String(localized: "Welcome to QuadLine"),
+                description: String(localized: "A classic strategy game for two players"),
+                color: Color.blue
+            ),
+            OnboardingPage(
+                icon: "circle.fill",
+                title: String(localized: "How to Play"),
+                description: String(localized: "Take turns dropping discs into columns. Connect four of your color in a row to win!"),
+                color: Color.red
+            ),
+            OnboardingPage(
+                icon: "line.diagonal",
+                title: String(localized: "Win Conditions"),
+                description: String(localized: "Connect four discs horizontally, vertically, or diagonally"),
+                color: Color.yellow
+            ),
+            OnboardingPage(
+                icon: "arrow.triangle.2.circlepath",
+                title: String(localized: "Ready to Play?"),
+                description: String(localized: "Tap anywhere on a column to drop your disc. Good luck!"),
+                color: Color.green
+            )
+        ]
+    }
     
     var body: some View {
         GeometryReader { geometry in
@@ -59,7 +61,7 @@ struct OnboardingView: View {
                                 SoundManager.shared.selectionHaptic()
                                 hasSeenOnboarding = true
                             }) {
-                                Text("Skip")
+                                Text("Skip", comment: "Skip onboarding button")
                                     .font(.headline)
                                     .foregroundColor(.white.opacity(0.7))
                                     .padding()
@@ -98,7 +100,7 @@ struct OnboardingView: View {
                                 }) {
                                     HStack {
                                         Image(systemName: "chevron.left")
-                                        Text("Back")
+                                        Text("Back", comment: "Back button")
                                     }
                                     .font(.headline)
                                     .foregroundColor(.white)
@@ -124,7 +126,7 @@ struct OnboardingView: View {
                                 }
                             }) {
                                 HStack {
-                                    Text(currentPage < pages.count - 1 ? "Next" : "Start")
+                                    Text(currentPage < pages.count - 1 ? String(localized: "Next") : String(localized: "Start"))
                                     Image(systemName: "chevron.right")
                                 }
                                 .font(.headline)
