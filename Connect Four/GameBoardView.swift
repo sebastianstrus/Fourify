@@ -380,7 +380,7 @@ struct GameBoardView: View {
         
         animatingDiscs.append(disc)
         
-        withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) {
+        withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
             if let index = animatingDiscs.firstIndex(where: { $0.id == disc.id }) {
                 animatingDiscs[index].offset = endY
             }
