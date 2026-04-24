@@ -92,6 +92,8 @@ struct GameBoardView: View {
                     Spacer()
                 }
                 .padding(.bottom, 20)
+                .padding(.leading, UIDevice.current.userInterfaceIdiom == .phone ? 0 : 22)
+                .padding(.top, 10)
                 
                 Spacer(minLength: 20)
                 
