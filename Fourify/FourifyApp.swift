@@ -1,6 +1,6 @@
 //
 //  Connect_FourApp.swift
-//  QuadLine
+//  Fourify
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct QuadLineApp: App {
+struct FourifyApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     
     var body: some Scene {

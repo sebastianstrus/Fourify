@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  QuadLine
+//  Fourify
 //
 //  Created by Sebastian Strus on 4/22/26.
 //

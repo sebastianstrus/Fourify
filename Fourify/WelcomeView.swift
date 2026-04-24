@@ -1,6 +1,6 @@
 //
 //  WelcomeView.swift
-//  QuadLine
+//  Fourify
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -37,7 +37,7 @@ struct WelcomeView: View {
                             }
                         }
                         
-                        Text("QUADLINE", comment: "App title")
+                        Text("Fourify", comment: "App title")
                             .font(.system(size: 52, weight: .bold))
                             .foregroundColor(.white)
                             .tracking(8)

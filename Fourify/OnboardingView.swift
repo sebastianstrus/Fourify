@@ -1,6 +1,6 @@
 //
 //  OnboardingView.swift
-//  QuadLine
+//  Fourify
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -15,7 +15,7 @@ struct OnboardingView: View {
         [
             OnboardingPage(
                 icon: "gamecontroller.fill",
-                title: String(localized: "Welcome to QuadLine"),
+                title: String(localized: "Welcome to Fourify"),
                 description: String(localized: "A classic strategy game for two players"),
                 color: Color.blue
             ),

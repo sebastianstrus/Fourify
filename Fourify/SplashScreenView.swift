@@ -1,6 +1,6 @@
 //
 //  SplashScreenView.swift
-//  QuadLine
+//  Fourify
 //
 //  Created by Sebastian Strus on 4/22/26.
 //
@@ -65,7 +65,7 @@ struct SplashScreenView: View {
                         
                         // App title
                         VStack(spacing: 6) {
-                            Text("QuadLine")
+                            Text("Fourify")
                                 .font(.system(size: 36, weight: .bold))
                                 .foregroundColor(.white)
                                 .tracking(5)
