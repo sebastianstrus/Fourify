@@ -26,7 +26,7 @@ struct GameBoardView: View {
             
             let maxCellFromHeight = (boardAreaHeight - 30) / CGFloat(GameModel.rows)
             let maxCellFromWidth = (boardAreaWidth - 30) / CGFloat(GameModel.columns)
-            let cellSize = min(maxCellFromHeight, maxCellFromWidth, 80)
+            let cellSize = min(maxCellFromHeight, maxCellFromWidth, 140)
             let discSize = cellSize * 0.88
             
             ZStack {

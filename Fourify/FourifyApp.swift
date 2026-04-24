@@ -22,6 +22,7 @@ struct FourifyApp: App {
 // App Delegate to configure orientation
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        // Force landscape only for both iPhone and iPad
         return .landscape
     }
     
@@ -30,6 +31,11 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
             windowScene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscape))
         }
+        
+        // Disable auto-rotation to portrait
+        UIDevice.current.setValue(UIInterfaceOrientation.landscapeLeft.rawValue, forKey: "orientation")
+        UINavigationController.attemptRotationToDeviceOrientation()
+        
         return true
     }
 }
