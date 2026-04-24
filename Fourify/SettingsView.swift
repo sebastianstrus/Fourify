@@ -38,18 +38,26 @@ struct SettingsView: View {
                                 isPresented = false
                             }
                         }) {
-                            Image(systemName: "chevron.left")
-                                .font(.title2)
-                                .foregroundColor(.white)
-                                .padding()
+                            HStack {
+                                Image(systemName: "chevron.left")
+                                    .font(.title2)
+                                    .foregroundColor(.white)
+                                Text("Menu", comment: "Menu button")
+                                    .font(.title2)
+                                    .foregroundColor(.white)
+                            }
+                            .font(.subheadline)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.white.opacity(0.8))
+
                         }
                         
                         Spacer()
                         
                         Text("Settings", comment: "Settings title")
-                            .font(.title3)
+                            .font(.title2)
                             .fontWeight(.bold)
-                            .foregroundColor(.white)
+                            .foregroundColor(.white.opacity(0.8))
                         
                         Spacer()
                         

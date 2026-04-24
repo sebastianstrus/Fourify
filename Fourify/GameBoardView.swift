@@ -83,7 +83,11 @@ struct GameBoardView: View {
                     }) {
                         HStack {
                             Image(systemName: "chevron.left")
+                                .font(.title2)
+                                .foregroundColor(.white)
                             Text("Menu", comment: "Menu button")
+                                .font(.title2)
+                                .foregroundColor(.white)
                         }
                         .font(.subheadline)
                         .fontWeight(.semibold)
